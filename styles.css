@@ -507,3 +507,51 @@ select:focus {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+
+/* ── Date page (calendar/) ─────────────────────── */
+/* The badge stays hidden until a date is picked; .badge sets its own
+   display, which would otherwise override the hidden attribute. */
+.badge[hidden] {
+  display: none;
+}
+
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 18px auto 0;
+}
+
+.date-picker label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f766e;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.date-picker input[type="date"] {
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  padding: 10px 16px;
+  border: 2px solid #0d9488;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0f172a;
+  min-width: 220px;
+  cursor: pointer;
+}
+
+.date-picker input[type="date"]:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+}
+
+.date-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #475569;
+  margin: 32px 16px;
+}
