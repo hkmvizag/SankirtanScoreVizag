@@ -555,3 +555,19 @@ select:focus {
   color: #475569;
   margin: 32px 16px;
 }
+
+/* ── Mobile: keep both tables inside the screen ─── */
+/* Headers ("BOOK POINTS", "SALES POINTS") and long devotee names
+   ("Temple Sales Counter") may wrap to a second line; the figures
+   stay on one line. min-width is dropped so the table can shrink
+   on 320-360px phones instead of scrolling sideways. */
+@media (max-width: 480px) {
+  .results-table {
+    min-width: 0;
+  }
+
+  .results-table th,
+  .results-table td:first-child {
+    white-space: normal;
+  }
+}
