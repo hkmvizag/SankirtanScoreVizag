@@ -517,10 +517,15 @@ select:focus {
 
 .date-picker {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   margin: 18px auto 0;
+}
+
+.date-picker label {
+  white-space: nowrap;
 }
 
 .date-picker label {
@@ -569,5 +574,20 @@ select:focus {
   .results-table th,
   .results-table td:first-child {
     white-space: normal;
+  }
+
+  /* Label and date box stay side by side on small phones. */
+  .date-picker {
+    gap: 8px;
+  }
+
+  .date-picker label {
+    font-size: 0.8rem;
+  }
+
+  .date-picker input[type="date"] {
+    min-width: 0;
+    font-size: 1rem;
+    padding: 8px 10px;
   }
 }
