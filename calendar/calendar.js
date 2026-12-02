@@ -1,7 +1,10 @@
-// Date page: pick any date and see that day's LLP and Book Distribution
-// results. The Airtable report tables only roll up *yesterday*, so this
-// page reads the raw Data Entry rows for the chosen date and repeats the
-// same rollup in the browser: SUM each field per linked devotee.
+// Date page: pick any date and see the LLP and Book Distribution results
+// the main page showed on that date. The main page shows *yesterday's*
+// entries under today's date, so picking 02/12 reads Data Entry rows
+// dated 01/12 while the page keeps showing 02/12. The Airtable report
+// tables only roll up yesterday, so this page reads the raw Data Entry
+// rows and repeats the same rollup in the browser: SUM each field per
+// linked devotee.
 
 const DEDICATION = "for the pleasure of Their Lordships Sri Sri Radha Madan Mohan, Sri Sri Nitai Gauranga, " +
   "Sri Sri Srinivas Govinda, Sri Sri Prahlad Narasimha and Srila Prabhupada";
@@ -29,6 +32,12 @@ function isValidISODate(value) {
   const [y, m, d] = value.split("-").map(Number);
   const date = new Date(y, m - 1, d);
   return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
+}
+
+// The day before `iso`, as YYYY-MM-DD (01/03 → 28/02 or 29/02, 01/01 → 31/12).
+function previousDayISO(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return localISO(new Date(y, m - 1, d - 1));
 }
 
 const todayISO = localISO(new Date());
@@ -107,7 +116,7 @@ function setHeader(iso) {
   if (iso) {
     badge.textContent = toDisplayDate(iso);
     badge.hidden = false;
-    subtitle.textContent = `Sankirtan Score results for ${toDisplayDate(iso)} ${DEDICATION}`;
+    subtitle.textContent = `Yesterday's Sankirtan Score results ${DEDICATION}`;
   } else {
     badge.hidden = true;
     subtitle.textContent = `Select a date to see the Sankirtan Score results ${DEDICATION}`;
@@ -148,7 +157,8 @@ async function showDate(iso) {
   setLoading(true);
 
   try {
-    const [devotees, entries] = await Promise.all([loadDevotees(), loadEntries(iso)]);
+    // Same as the main page: the picked date shows the previous day's entries.
+    const [devotees, entries] = await Promise.all([loadDevotees(), loadEntries(previousDayISO(iso))]);
     if (seq !== requestSeq) return;
 
     const { llpRows, bmRows } = aggregate(devotees, entries);
