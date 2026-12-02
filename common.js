@@ -62,6 +62,17 @@ function setLoading(isLoading) {
   }
 }
 
+// 🔹 Names shown differently in the LLP Report table only
+//    (the Book Distribution table keeps the plain name).
+const LLP_DISPLAY_NAMES = {
+  "MKGD": "Digital Marketing - MKGD",
+};
+
+function llpDisplayName(devotee) {
+  const name = String(devotee ?? "").trim();
+  return LLP_DISPLAY_NAMES[name] || devotee;
+}
+
 // 🔹 Render both report tables.
 //    llpRows: [{ devotee, contacts, laxmi }]
 //    bmRows:  [{ devotee, book, sales }]
@@ -92,7 +103,7 @@ function renderReport(llpRows, bmRows) {
 
     html += `
       <tr>
-        <td>${escapeHtml(row.devotee)}</td>
+        <td>${escapeHtml(llpDisplayName(row.devotee))}</td>
         <td><span class="num">${formatNumber(row.contacts)}</span></td>
         <td><span class="num">${formatNumber(row.laxmi)}</span></td>
       </tr>
